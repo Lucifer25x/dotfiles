@@ -1,0 +1,23 @@
+#!/bin/bash
+OUTPUT="eDP"
+
+if [ "$1" == "1" ]; then
+    echo "Updating dGPU status..."
+    sudo sh -c 'echo 1 > /sys/devices/platform/asus-nb-wmi/dgpu_disable'
+    
+    echo "Updating refresh rate..."
+    xrandr --output "$OUTPUT" --mode 1920x1080 --rate 60
+    echo "Done: Switched to Battery Mode (dGPU disabled, 60Hz)"
+
+elif [ "$1" == "0" ]; then
+    echo "Updating dGPU status..."
+    sudo sh -c 'echo 0 > /sys/devices/platform/asus-nb-wmi/dgpu_disable'
+    
+    echo "Updating refresh rate..."
+    xrandr --output "$OUTPUT" --mode 1920x1080 --rate 144
+    echo "Done: Switched to AC Mode (dGPU enabled, 144Hz)"
+
+else
+    echo "Usage: battery-mode [1 for battery | 0 for AC]"
+    exit 1
+fi
