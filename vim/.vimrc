@@ -1,7 +1,7 @@
 set nocompatible
 call plug#begin()
   Plug 'sheerun/vim-polyglot'
-  Plug 'catppuccin/vim', { 'as': 'catppuccin' }
+  Plug 'wojciechkepka/vim-github-dark'
   Plug 'preservim/nerdtree'
   Plug 'vim-airline/vim-airline'
   Plug 'vim-airline/vim-airline-themes'
@@ -17,7 +17,7 @@ call plug#end()
 " UI
 syntax on
 set termguicolors
-colorscheme catppuccin_mocha
+colorscheme ghdark
 set tabstop=2
 set shiftwidth=2
 set softtabstop=2

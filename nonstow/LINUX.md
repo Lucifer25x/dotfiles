@@ -1,5 +1,3 @@
-# Log for changes
-
 ### Kernel Parameters:
 
 `/etc/default/grub`:
@@ -9,7 +7,7 @@ GRUB_CMDLINE_LINUX_DEFAULT='nowatchdog nvme_load=YES zswap.enabled=0 splash logl
 
 Apply changes:
 ```bash
-sudo grub-mkconfig -o /boot/grub/grub.cfg
+$ sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 ### Network:
@@ -19,15 +17,16 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 [connection]
 wifi.powersave = 2
 ```
+
 `/etc/modprobe.d/iwlwifi.conf`:
 ```
 options iwlwifi power_save=0 11n_disable=8
 ```
 
 Apply changes:
-```
-sudo mkinitcpio -P
-sudo reboot
+```bash
+$ sudo mkinitcpio -P
+$ sudo reboot
 ```
 
 ### Battery Threshold:
@@ -37,8 +36,16 @@ sudo reboot
 ACTION=="add", KERNEL=="asus-nb-wmi", RUN+="/bin/bash -c 'echo 60 > /sys/class/power_supply/BAT?/charge_control_end_threshold'"
 ```
 
-### Kdenlive Crash Workaround:
+### Music recording:
+
+```bash
+$ sudo pacman -S pipewire-jack realtime-privileges qpwgraph reaper guitarix
+$ sudo usermod -aG realtime $USER
 ```
-sudo mv /usr/lib/mlt-7/libmltfrei0r.so \
+
+
+### Kdenlive Crash Workaround:
+```bash
+$ sudo mv /usr/lib/mlt-7/libmltfrei0r.so \
            /usr/lib/mlt-7/libmltfrei0r.so.disabled
 ```
